@@ -1,0 +1,18 @@
+# Research and verification log
+
+## Earlier results and scope
+
+[PC-90437](https://github.com/OpenRSI-Foundation/physics-commons/issues/3561) asks for exact supermultiplicativity. [Hirche and Reeb](https://arxiv.org/abs/1706.09752v2) give the duality identity in Eqs. (43)–(46) and the conjecture in Eq. (73), using natural logarithms there. Division by the natural logarithm of two gives our bit units. The issue-title search on 26 December 2026 found [4109](https://github.com/OpenRSI-Foundation/physics-commons/issues/4109), [4176](https://github.com/OpenRSI-Foundation/physics-commons/issues/4176) and [4853](https://github.com/OpenRSI-Foundation/physics-commons/issues/4853). We use only the response results of [4176](https://github.com/DTitovAI/physics-commons-research/blob/3a55dd179dc27199b9f6cdbb6f55786035984211/pc-90437-parity/proof.md) and [4853](https://github.com/QingyunQian/OpenProblemHunter/blob/b5f4a1e6ad9c8f1fe0b8c032e7e33d4cde31469d/problems/PC-090437-bias/README.md), rederived in the proof. In the latter, unequal biases are allowed but the published 0.027-bit calculation uses an equal split. Our new step selects an unequal split as a function of the two input response ratios. The resulting universal error is 0.02225 bits, with no claim that any strictly positive deficit exists.
+
+## Proof audit
+
+* All inverses are on the support of the input averages. Strictly interior biases suffice throughout and positivity alone is used at the endpoints in the block comparison. In the common-parameter identity both orientation averages are essential. The tensor-product inverse need only agree with the product of the two quadratic forms after integration.
+* The coefficient series for $h$ has total mass one. Its tail sums give the coefficients of $(1-h(a))/(1-a)$. For a lower polynomial of this quotient one uses a lower bound on the logarithm in the subtracted partial sum. The independent calculation uses a different series for the logarithm and a different truncation degree.
+* The adaptive grid is for two ratios of integrated quantities. This lets a single row be chosen for both input probability laws before applying the response comparison. No choice of a different bias for each individual spectral atom is assumed possible. A negative lower bound on the second response causes no issue because the first lower factor is positive and the two actual responses are nonnegative.
+* Zero input information makes the product bound automatic. The duality step uses precisely the same reasoning at the endpoints. An erasure component paired with an arbitrary channel is an equality test. We do not infer the conjectured sharp inequality merely from its validity at those endpoints.
+
+## Checks
+
+The standard-library [verify.py](submission/verify.py) tests 40 coefficients of each approximating series, convex tangents on 256 intervals and all 8256 ordered boxes. All terms are rational. Four controls change the output quadrature, a chord constant, the available factorizations and the target coefficient. All are rejected. Rejection for the larger target is a failure of this certificate only.
+
+The separate [test.py](submission/test.py) uses 54 coefficients and a different log bracket. It clears denominators and certifies the univariate polynomials by Bernstein subdivision, then covers the whole square by adaptive bisection and bilinear endpoint bounds, using both orientations. It uses 85 final rectangles. The matrix audit computes entropy by spectral decomposition and the response by divided differences of the logarithm. It includes rank-deficient and noncommuting inputs, 300 complex random pairs and 120 erasure controls. These numerical tests do not enter the proof. The [output](check_output.txt) records both calculations.
